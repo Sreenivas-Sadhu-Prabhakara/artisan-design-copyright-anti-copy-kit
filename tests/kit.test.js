@@ -359,3 +359,48 @@ test("worked example on the How it works tab matches the engine", () => {
   const R = add(E, mile(1, "registered", "2026-03-01", { office: "IN", number: "1" }), "2026-03-20");
   assert.equal(K.term(K.view(R).byRoot[1], "IN", "2026-03-20").firstEnd, "2036-02-29");
 });
+
+/* ---------- review of 29 December 2026 ---------- */
+test("review: India term counts from a recorded filing date, not a later registration date (s.5(6), s.11(1))", () => {
+  let E = add([], design("Peacock border", "2016-04-01"), "2016-05-01");
+  E = add(E, mile(1, "filed", "2016-06-01", { office: "IN", number: "283001" }), "2016-06-01");
+  E = add(E, mile(1, "registered", "2017-03-01", { office: "IN", number: "283001" }), "2017-03-01"); // the day the certificate came
+  const t = K.term(K.view(E).byRoot[1], "IN", "2026-12-29");
+  assert.equal(t.start, "2016-06-01"); assert.equal(t.currentEnd, "2026-05-31"); assert.equal(t.inForce, false);
+  // lapsed in India, and s.15(1) leaves no Copyright Act claim: no letter
+  const L = K.buildLetter(E, letterIn({ seenOn: "2026-12-20" }), at("2026-12-29"));
+  assert.equal(L.ok, false); assert.match(L.errors.join(), /no right left to claim/);
+});
+
+test("review: a Philippine registration with no filing entry is never cited as 'filed on' its registration date", () => {
+  let E = add([], design("Inabel weave", "2021-08-01"), "2021-09-01");
+  E = add(E, mile(1, "registered", "2022-03-01", { office: "PH", number: "3-2021-000001" }), "2022-03-02");
+  let L = K.buildLetter(E, letterIn({ market: "PH", seenOn: "2026-12-20" }), at("2026-12-29"));
+  assert.equal(L.ok, true); assert.doesNotMatch(L.text, /filed on 1 March 2022/); assert.match(L.text, /registered on 1 March 2022/);
+  assert.ok(L.warnings.some((w) => /No filing date is recorded/.test(w)));
+  E = add(E, mile(1, "filed", "2021-10-01", { office: "PH", number: "3-2021-000001" }), "2022-03-03");
+  L = K.buildLetter(E, letterIn({ market: "PH", seenOn: "2026-12-20" }), at("2026-12-29"));
+  assert.doesNotMatch(L.text, /registration no\./); // 5 years from 1 Oct 2021 ended 30 Sep 2026: not claimed
+});
+
+test("review: the s.21 window is never shown without its prior-notice condition", () => {
+  const E = add(base(), mile(1, "public", "2026-02-28", { how: "exhibition-notified" }), "2026-03-16");
+  const a = K.assess(K.view(E).byRoot[1], "IN", "2026-04-01");
+  assert.equal(a.lines[0].level, "warn"); assert.match(a.lines[0].text, /notice in the prescribed form before showing it/);
+  assert.match(K.RULES.IN.exhibition.cite, /notice in the prescribed form/);
+  assert.doesNotMatch(K.RULES.IN.office, /Copyright Office/); // a design is not filed with the Copyright Office
+});
+
+test("review: correcting a creation date to after a recorded event is refused, so a letter cannot contradict itself", () => {
+  let E = add([], design("Bidri box", "2026-01-10"), "2026-01-12");
+  E = add(E, mile(1, "public", "2026-02-01", { how: "online" }), "2026-02-01");
+  const r = K.append(E, { kind: "design", supersedes: 1, payload: { title: "Bidri box", createdOn: "2026-03-01", evidence: [] } }, at("2026-04-01"), true);
+  assert.equal(r.ok, false); assert.match(r.errors.join(), /Entry #2 \(public on 1 February 2026\) is before the corrected date of creation/);
+  // a correction that keeps the events after creation still goes through
+  add(E, { kind: "design", supersedes: 1, payload: { title: "Bidri box", createdOn: "2026-01-05", evidence: [] } }, "2026-04-01");
+});
+
+test("review: hidden letter buttons stay hidden (style.css .btnrow display:flex would override the hidden attribute)", () => {
+  const css = require("node:fs").readFileSync(require("node:path").join(__dirname, "../assets/tool.css"), "utf8");
+  assert.match(css, /\[hidden\]\s*\{\s*display:\s*none\s*!important/);
+});

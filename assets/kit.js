@@ -191,6 +191,10 @@
         if (!isObj(f) || !HEX64.test(String(f.sha256)) || !str(f.name) || !Number.isInteger(f.size) || f.size < 0) errors.push("An evidence file was not fingerprinted properly; attach it again.");
       });
       var exceptRoot = target ? V.rootOf[target.seq] : null;
+      // a corrected creation date must not leave earlier events behind it, or a letter would contradict itself
+      if (target && created && V.byRoot[exceptRoot]) V.byRoot[exceptRoot].milestones.forEach(function (m) {
+        if (m.entry.payload.date < p.createdOn) errors.push("Entry #" + m.entry.seq + " (" + m.entry.payload.type + " on " + fmtDate(m.entry.payload.date) + ") is before the corrected date of creation. Correct or withdraw that event first.");
+      });
       lookAlikes(V, title, exceptRoot).forEach(function (d) {
         confirm.push("“" + title + "” looks the same as design #" + d.root + " “" + d.entry.payload.title + "” (case, spaces and punctuation ignored). Is this a different design?");
       });
@@ -250,13 +254,14 @@
     var reg = regOf(d, office);
     if (!reg) return null;
     var T = RULES[office].designTerm;
-    var start = reg.payload.date;
-    if (office === "PH") { var f = ms(d, "filed", "PH"); if (f.length) start = f[0].payload.date; }
+    // Both count from the application: India registers as of the application date (s.5(6)), the Philippines counts from filing (Sec 118.1).
+    var start = reg.payload.date, f = ms(d, "filed", office);
+    if (f.length && f[0].payload.date < start) start = f[0].payload.date;
     var renewals = Math.min(ms(d, "renewed", office).length, T.renewals);
     var firstEnd = addDays(addYears(start, T.firstYears), -1);
     var currentEnd = addDays(addYears(start, T.firstYears + renewals * T.extraYears), -1);
     var maxEnd = addDays(addYears(start, T.firstYears + T.renewals * T.extraYears), -1);
-    return { reg: reg, start: start, startIsFiling: office === "PH" && start !== reg.payload.date, renewals: renewals, firstEnd: firstEnd, currentEnd: currentEnd, maxEnd: maxEnd,
+    return { reg: reg, start: start, startIsFiling: f.length > 0, renewals: renewals, firstEnd: firstEnd, currentEnd: currentEnd, maxEnd: maxEnd,
       inForce: onDate <= currentEnd, canRenew: renewals < T.renewals, rule: T };
   }
 
@@ -266,7 +271,8 @@
     var add = function (level, text, rule) { out.lines.push({ level: level, text: text, rule: rule }); };
     var t = term(d, office, today);
     if (t) {
-      add(t.inForce ? "good" : "bad", "Recorded as registered with " + R.office + ", no. " + t.reg.payload.number + (office === "PH" ? ", term counted from the filing date " + fmtDate(t.start) + (t.startIsFiling ? "" : " (no filing entry recorded, so the registration date is used)") : ", registered as of " + fmtDate(t.start)) + ". " +
+      add(t.inForce ? "good" : "bad", "Recorded as registered with " + R.office + ", no. " + t.reg.payload.number + ", term counted from " +
+        (t.startIsFiling ? "the filing date " + fmtDate(t.start) : fmtDate(t.start) + ", the registration date you gave (no filing entry is recorded; the term runs from the application date, so record the filing if it was earlier)") + ". " +
         (t.inForce ? "In force to about " + fmtDate(t.currentEnd) + " by this record" + (t.canRenew ? "; renew before then. The longest possible term ends about " + fmtDate(t.maxEnd) + "." : "; that is the last possible term.")
           : "By this record the term ended about " + fmtDate(t.currentEnd) + (t.canRenew ? ". If you renewed it, record the renewal." : " and cannot be renewed again.")) + " Check the exact dates on the register.", R.designTerm);
       return out;
@@ -287,7 +293,7 @@
         return out;
       }
       out.deadline = lastDayWithin(first, R.exhibition.months);
-      if (ref <= out.deadline) add("warn", "First shown at a notified exhibition on " + fmtDate(first) + ". " + (filed.length ? "Filed within" : "File by " + fmtDate(out.deadline) + " to stay within") + " the six-month window, and only if that exhibition really was notified by the Central Government.", R.exhibition);
+      if (ref <= out.deadline) add("warn", "First shown at a notified exhibition on " + fmtDate(first) + ". " + (filed.length ? "Filed within" : "File by " + fmtDate(out.deadline) + " to stay within") + " the six-month window. This holds only if that exhibition really was notified by the Central Government and you gave the Controller notice in the prescribed form before showing it there (s.21(a)); without that notice the showing counts against novelty.", R.exhibition);
       else add("bad", "First shown at a notified exhibition on " + fmtDate(first) + ". The six-month window ended about " + fmtDate(out.deadline) + (filed.length ? ", before the filing date" : "") + ". Registration may now be refused for lack of novelty.", R.exhibition);
       return out;
     }
@@ -336,8 +342,9 @@
     if (t && t.inForce) {
       rights.push(office === "IN"
         ? "The design is registered under the Designs Act, 2000, registration no. " + t.reg.payload.number + ", registered as of " + fmtDate(t.start) + ". Applying it, or a fraudulent or obvious imitation of it, to articles for sale without my consent is piracy of a registered design under s.22 of that Act."
-        : "The design is registered as an industrial design with the Intellectual Property Office of the Philippines, registration no. " + t.reg.payload.number + ", filed on " + fmtDate(t.start) + ", under the Intellectual Property Code (Republic Act No. 8293).");
+        : "The design is registered as an industrial design with the Intellectual Property Office of the Philippines, registration no. " + t.reg.payload.number + (t.startIsFiling ? ", filed on " : ", registered on ") + fmtDate(t.start) + ", under the Intellectual Property Code (Republic Act No. 8293).");
       basis.push(office === "IN" ? R.piracy : R.designTerm);
+      if (!t.startIsFiling) warnings.push("No filing date is recorded for this registration, so its term is counted from the registration date you gave (" + fmtDate(t.start) + "). The term runs from the application date and may already have ended: record the filing on the Portfolio tab before you send this.");
     } else if (t) warnings.push("The registration recorded for this design is past its term by this record (about " + fmtDate(t.currentEnd) + "), so the letter does not claim it. If you renewed it, record the renewal on the Portfolio tab.");
     var registered = !!(t && t.inForce);
     if (office === "IN" && t) {

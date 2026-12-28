@@ -155,7 +155,7 @@
     $("m-number-f").hidden = t !== "filed" && t !== "registered";
     $("m-number-lbl").textContent = t === "filed" ? "Application number" : "Registration number";
     $("m-date-lbl").textContent = { public: "Date first made public", filed: "Filing date", registered: "Date of registration", renewed: "Date renewed" }[t] || "Date";
-    $("m-hint").textContent = t === "registered" && o === "IN" ? "In India a design is registered as of its application date (Designs Act s.5(6)); use the date on your certificate."
+    $("m-hint").textContent = t === "registered" && o === "IN" ? "In India a design is registered as of its application date (Designs Act s.5(6)); use the date on your certificate, and record the application as filed too: the term counts from the filing date."
       : t === "registered" && o === "PH" ? "In the Philippines the term counts from the filing date (IP Code Sec 118.1). Record the application as filed too."
       : t === "public" ? "Record every time the design was shown: a post, a sale, a stall, a catalogue. This is what the Register tab judges novelty by." : "";
   }
@@ -387,7 +387,7 @@
     }) : [h("p", { class: "empty", text: "Record a design on the Portfolio tab first." })]);
     var R = RULES[market];
     var steps = market === "IN" ? [
-      ["Keep it private until you file.", R.novelty], ["Only exception: a Government-notified exhibition, then file within six months.", R.exhibition],
+      ["Keep it private until you file.", R.novelty], ["Only exception: a Government-notified exhibition, if you gave the Controller notice before showing it there; then file within six months.", R.exhibition],
       ["File Form 1 with the Patent Office (Designs), online, with drawings or photos of the article from each side.", R.designForm],
       ["Protection: ten years from the application date, extendable once by five years.", R.designTerm],
       ["Copyright in the artwork needs no registration, but it ends for an unregistered registrable design after fifty industrial copies, and does not subsist once the design is registered.", R.fifty],

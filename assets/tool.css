@@ -1,4 +1,5 @@
 /* Tool layout on top of the shared Open MSME style.css. No inline styles anywhere (CSP style-src 'self'). */
+[hidden] { display:none !important; } /* style.css .btnrow sets display:flex, which would show hidden letter buttons */
 .fine { font-size:.82rem; color:var(--ink-2); margin:4px 0 10px; }
 .lbl { display:block; font-size:.85rem; font-weight:600; color:var(--ink-2); margin-bottom:5px; }
 .cols.two { grid-template-columns:1fr; padding:18px 0; }
