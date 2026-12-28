@@ -131,3 +131,7 @@ table.log td.hashcell { font-family:var(--mono); font-size:.76rem; }
   body[data-print] .cols.two { display:block; padding:0; }
   .doc pre.letter { border:none; background:none; padding:0; font-size:10.5pt; }
 }
+/* Fingerprints are 64 unbroken characters: let any text that may hold one wrap, so a phone never scrolls sideways. */
+.fine, .status, .verdict, .chainstate, .dlist li, .errors li, table.log td { overflow-wrap:anywhere; }
+/* Links inside verdicts and rule notes are underlined: colour alone does not mark a link (WCAG 1.4.1). */
+.verdict a, .rule a, #l-basis a { text-decoration:underline; text-underline-offset:3px; }
