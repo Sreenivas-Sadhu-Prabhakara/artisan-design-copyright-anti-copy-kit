@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Artisan design copyright &amp; anti-copy kit · Open MSME</title>
+  <meta name="description" content="Keep a private, hash-sealed and dated record of each design you create, see what the record says about registering it in India or the Philippines, and draft a marketplace takedown notice or cease-and-desist letter that cites it. Runs in your browser; nothing is sent anywhere.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Artisan design copyright &amp; anti-copy kit · Open MSME">
+  <meta property="og:description" content="A dated, hash-sealed design portfolio, registration guidance and takedown letter drafts for artisans in India and the Philippines.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">design anti-copy kit</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Craft · India &amp; Philippines</div>
+        <h1>Design copyright &amp; anti-copy kit</h1>
+        <p class="lede">Record each design you create in a private portfolio, with its date and fingerprinted evidence files, sealed so a later change shows. See what your record means for registering the design, and draft a takedown notice or cease-and-desist letter that cites it.</p>
+        <div class="who">
+          <span class="pill">Artisans &amp; craft studios</span>
+          <span class="pill reg">Designs Act 2000 · Copyright Act 1957 · RA 8293</span>
+          <span class="pill">Stays in this browser</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="note bad" id="broken" hidden>
+        <strong>The portfolio saved in this browser could not be read.</strong> It has not been overwritten. Download it to keep a copy, then open your last good file or start empty.
+        <div class="btnrow"><button class="btn ghost" id="broken-dl" type="button">Download the unreadable data</button><button class="btn ghost danger" id="broken-clear" type="button">Discard it and start empty</button></div>
+      </div>
+      <div class="note bad" id="chain-banner" hidden></div>
+      <p class="note bad" id="save-error" hidden></p>
+      <div class="note warn"><strong>File before you post, show or sell.</strong> A design that is already public may no longer be registrable in India, and in the Philippines only within twelve months of your own first disclosure. Keep this portfolio private until you file. This kit gives information, not legal advice.</div>
+
+      <nav class="tabs noprint" aria-label="Sections">
+        <button type="button" data-tab="portfolio" aria-pressed="true">1 · Portfolio</button>
+        <button type="button" data-tab="record" aria-pressed="false">2 · Record &amp; seal</button>
+        <button type="button" data-tab="register" aria-pressed="false">3 · Register</button>
+        <button type="button" data-tab="letters" aria-pressed="false">4 · Letters</button>
+        <button type="button" data-tab="how" aria-pressed="false">How it works</button>
+      </nav>
+
+      <!-- 1 portfolio -->
+      <section class="panel" id="panel-portfolio">
+        <div class="cols two">
+          <div>
+            <section class="card">
+              <h2 id="d-form-title">Record a design</h2>
+              <p class="fine" id="d-correcting" hidden></p>
+              <div class="field"><label for="d-title">Name of the design</label><input type="text" id="d-title" autocomplete="off" maxlength="120" placeholder="e.g. Peacock border, block print"></div>
+              <div class="field"><label for="d-created">Date you created it <span class="hint">your own statement</span></label><input type="date" id="d-created"></div>
+              <div class="field"><label for="d-desc">What it is <span class="hint">motif, technique, colours, product</span></label><textarea id="d-desc" class="short" maxlength="2000"></textarea></div>
+              <div class="field"><label for="d-creator">Created by <span class="hint">optional</span></label><input type="text" id="d-creator" autocomplete="off"></div>
+              <div class="field">
+                <span class="lbl">Evidence files <span class="hint">sketches, photos of drafts, the finished piece</span></span>
+                <label class="btn ghost small filebtn">Add files<input type="file" id="d-files" multiple></label>
+                <p class="fine">Only each file's name, size and SHA-256 fingerprint go into the record. <strong>Keep the original files</strong>: without them a fingerprint cannot be checked.</p>
+                <ul class="fine" id="d-evlist"></ul>
+              </div>
+              <div class="errors" id="d-errors" role="alert"></div>
+              <div class="confirmbox" id="d-confirm" hidden></div>
+              <div class="btnrow tight">
+                <button class="btn primary" id="d-save" type="button">Add to the record</button>
+                <button class="btn ghost" id="d-cancel" type="button" hidden>Cancel correction</button>
+              </div>
+              <p class="fine">The time it is recorded comes from this device's clock and is saved separately from the date you give. Nothing in the record can be edited later: a correction is a new entry.</p>
+            </section>
+            <section class="card">
+              <h2 id="m-form-title">Record what happened to a design</h2>
+              <p class="fine" id="m-correcting" hidden></p>
+              <div class="field"><label for="m-design">Design</label><select id="m-design"><option value="">Choose…</option></select></div>
+              <div class="field"><label for="m-type">What happened</label>
+                <select id="m-type"><option value="">Choose…</option><option value="public">Made public: posted, sold or shown</option><option value="filed">Application filed</option><option value="registered">Registered</option><option value="renewed">Registration renewed or extended</option></select></div>
+              <div class="row2">
+                <div class="field"><label for="m-date" id="m-date-lbl">Date</label><input type="date" id="m-date"></div>
+                <div class="field" id="m-office-f" hidden><label for="m-office">Office</label><select id="m-office"><option value="">Choose…</option><option value="IN">India (Patent Office / Designs)</option><option value="PH">Philippines (IPOPHL)</option></select></div>
+              </div>
+              <div class="field" id="m-how-f" hidden><label for="m-how">How</label><select id="m-how"><option value="">Choose…</option></select></div>
+              <div class="field" id="m-number-f" hidden><label for="m-number" id="m-number-lbl">Number</label><input type="text" id="m-number" autocomplete="off"></div>
+              <div class="field"><label for="m-where">Where or details <span class="hint">optional</span></label><input type="text" id="m-where" autocomplete="off" placeholder="e.g. Instagram post, Dilli Haat stall"></div>
+              <p class="fine" id="m-hint"></p>
+              <div class="errors" id="m-errors" role="alert"></div>
+              <div class="btnrow tight">
+                <button class="btn primary" id="m-save" type="button">Add to the record</button>
+                <button class="btn ghost" id="m-cancel" type="button" hidden>Cancel correction</button>
+              </div>
+            </section>
+          </div>
+          <section class="card">
+            <h2>Your designs</h2>
+            <p class="status" id="p-status" role="status"></p>
+            <ul class="dlist" id="d-list"></ul>
+          </section>
+        </div>
+        <section class="doc printable" id="record-doc" hidden></section>
+      </section>
+
+      <!-- 2 record & seal -->
+      <section class="panel" id="panel-record" hidden>
+        <section class="card">
+          <h2>Is the record intact?</h2>
+          <p class="chainstate" id="r-state" role="status"></p>
+          <p class="fine" id="r-detail"></p>
+          <ul class="fine" id="r-warnings"></ul>
+          <button class="btn ghost small" id="r-verify" type="button">Check again</button>
+        </section>
+        <section class="card">
+          <h2>Seal: show someone else what the record looked like today</h2>
+          <p class="fine">Every entry carries a fingerprint (SHA-256) of itself and of the entry before it, so the last fingerprint covers the whole record. On its own that only shows the record has not changed since <em>you</em> say. Send the seal below to someone who keeps dated mail, such as your own email account, your lawyer or a trusted association. Their dated copy lets a reader check later that nothing before it was changed. The seal shows no design, so sending it does not make the design public.</p>
+          <pre class="seal" id="s-text" tabindex="0"></pre>
+          <div class="btnrow tight">
+            <button class="btn ghost small" id="s-copy" type="button">Copy the seal</button>
+            <a class="btn ghost small" id="s-mail" href="mailto:">Open it in your email app</a>
+          </div>
+          <p class="status" id="s-status" role="status"></p>
+          <h3 class="cap">After you have sent it</h3>
+          <p class="fine">Nothing here knows whether you sent it. Record it only once you have.</p>
+          <div class="row2">
+            <div class="field"><label for="s-to">Sent to</label><input type="text" id="s-to" autocomplete="off" placeholder="e.g. my Gmail account, my lawyer"></div>
+            <div class="field"><label for="s-on">Date sent</label><input type="date" id="s-on"></div>
+          </div>
+          <div class="errors" id="s-errors" role="alert"></div>
+          <button class="btn primary" id="s-save" type="button">I sent this seal: record it</button>
+          <ul class="fine" id="s-list"></ul>
+        </section>
+        <section class="card">
+          <h2>Check a file against the record</h2>
+          <p class="fine">Pick a file to see whether it is one of the evidence files in this portfolio. Its fingerprint is worked out here; the file is not stored.</p>
+          <label class="btn ghost small filebtn">Choose a file<input type="file" id="c-file"></label>
+          <div id="c-result" role="status"></div>
+        </section>
+        <section class="card">
+          <h2>Every entry</h2>
+          <p class="fine">The full log in the order it was recorded, corrections and withdrawals included. Times are this device's clock, in UTC.</p>
+          <div class="tablewrap" tabindex="0"><table class="breakdown stack log" id="log"><thead><tr><th>#</th><th>Recorded</th><th>Entry</th><th>Replaces</th><th>Fingerprint</th></tr></thead><tbody></tbody></table></div>
+        </section>
+        <section class="card">
+          <h2>Your data</h2>
+          <p class="fine">The portfolio is kept in this browser on this device only (localStorage). It does not sync to other devices, and clearing the browser's site data deletes it. Download a copy after each new entry and keep it with your original files.</p>
+          <div class="btnrow">
+            <button class="btn ghost" id="f-save" type="button">Download the portfolio file</button>
+            <label class="btn ghost filebtn">Open a portfolio file<input type="file" id="f-open" accept="application/json,.json"></label>
+            <button class="btn ghost danger" id="f-clear" type="button">Delete everything in this browser</button>
+          </div>
+          <p class="status" id="f-status" role="status"></p>
+        </section>
+      </section>
+
+      <!-- 3 register -->
+      <section class="panel" id="panel-register" hidden>
+        <section class="card">
+          <h2>What your record says about registering</h2>
+          <div class="field">
+            <span class="lbl" id="g-market-lbl">Where would you register?</span>
+            <div class="seg" role="group" aria-labelledby="g-market-lbl">
+              <button type="button" data-market="IN" aria-pressed="true">India</button>
+              <button type="button" data-market="PH" aria-pressed="false">Philippines</button>
+            </div>
+          </div>
+          <p class="fine">Read from the events you recorded on the Portfolio tab. It is never a yes: it names the rule each line comes from and what to check.</p>
+          <div id="g-designs"></div>
+        </section>
+        <section class="card">
+          <h2>How to register</h2>
+          <div id="g-steps"></div>
+        </section>
+        <section class="card">
+          <h2>The rules this kit uses</h2>
+          <div class="tablewrap" tabindex="0"><table class="breakdown stack" id="g-rules"><thead><tr><th>Rule</th><th>Status</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+        </section>
+      </section>
+
+      <!-- 4 letters -->
+      <section class="panel" id="panel-letters" hidden>
+        <div class="cols two">
+          <section class="card">
+            <h2>Draft a letter</h2>
+            <div class="row2">
+              <div class="field"><label for="l-type">Kind of letter</label>
+                <select id="l-type"><option value="takedown">Takedown notice to a marketplace</option><option value="cnd">Cease-and-desist letter to the seller</option></select></div>
+              <div class="field"><label for="l-market">Law it relies on</label>
+                <select id="l-market"><option value="IN">India</option><option value="PH">Philippines</option></select></div>
+            </div>
+            <div class="field"><label for="l-design">Your design</label><select id="l-design"><option value="">Choose…</option></select></div>
+            <div class="field" id="l-fifty-f"><label for="l-fifty">Have more than fifty articles with this design been made by an industrial process (by you or under your licence)?</label>
+              <select id="l-fifty"><option value="">Choose…</option><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Not sure</option></select>
+              <p class="fine">Copyright Act s.15(2): for a design that could be registered but is not, copyright ends after that. Ignored if the design is registered in India.</p></div>
+            <div class="field" id="l-platform-f"><label for="l-platform">Marketplace</label><input type="text" id="l-platform" autocomplete="off" placeholder="e.g. the marketplace's name"></div>
+            <div class="field" id="l-infringer-f" hidden><label for="l-infringer">Seller or business it is addressed to</label><input type="text" id="l-infringer" autocomplete="off"></div>
+            <div class="field"><label for="l-listings">Links to the copies <span class="hint">one per line</span></label><textarea id="l-listings" class="short" placeholder="https://…"></textarea></div>
+            <div class="row2">
+              <div class="field"><label for="l-seen">Date you saw the copies</label><input type="date" id="l-seen"></div>
+              <div class="field" id="l-days-f" hidden><label for="l-days">Days to comply</label><input type="text" id="l-days" inputmode="numeric" autocomplete="off" placeholder="e.g. 14"></div>
+            </div>
+            <h3 class="cap">You</h3>
+            <p class="fine">Kept in this browser so you need not type it again.</p>
+            <div class="row2">
+              <div class="field"><label for="l-name">Your name</label><input type="text" id="l-name" autocomplete="name" data-profile="makerName"></div>
+              <div class="field"><label for="l-business">Business <span class="hint">optional</span></label><input type="text" id="l-business" autocomplete="organization" data-profile="makerBusiness"></div>
+            </div>
+            <div class="field"><label for="l-address">Address <span class="hint">optional</span></label><textarea id="l-address" class="short" data-profile="makerAddress"></textarea></div>
+            <div class="field"><label for="l-contact">Email or phone for replies</label><input type="text" id="l-contact" autocomplete="email" data-profile="makerContact"></div>
+          </section>
+          <section class="card">
+            <h2>Draft</h2>
+            <div class="errors" id="l-errors" role="alert"></div>
+            <div id="l-warnings"></div>
+            <div class="doc printable" id="letter-doc" hidden>
+              <p class="stamp">DRAFT: check before sending</p>
+              <p class="layout">This is this tool's own wording, not a form prescribed by any law or marketplace. Most marketplaces take complaints through their own intellectual-property form: paste the text there. Have a lawyer read a cease-and-desist letter before you send it.</p>
+              <pre class="letter" id="l-text" tabindex="0"></pre>
+              <div id="l-basis" class="fine"></div>
+            </div>
+            <div class="btnrow noprint" id="l-actions" hidden>
+              <button class="btn primary" id="l-copy" type="button">Copy the letter text</button>
+              <button class="btn ghost" id="l-print" type="button">Print / Save PDF</button>
+            </div>
+            <p class="status" id="l-status" role="status"></p>
+          </section>
+        </div>
+      </section>
+
+      <!-- how -->
+      <section class="panel prose" id="panel-how" hidden>
+        <h2>What the record shows, and what it does not</h2>
+        <ul>
+          <li><strong>It shows</strong> that no entry has been changed, removed or reordered since a given fingerprint. Change one character in a saved entry and the check on the Record tab names the entry where the chain breaks.</li>
+          <li><strong>It does not show</strong> when you created a design. The date of creation is your statement, and the recording time is this device's clock, which anyone can set. A seal sent to someone else, and kept by them with its date, is what ties the record to a date.</li>
+          <li><strong>It does not register anything</strong> and does not make you the owner of a design. Registration is done with the Patent Office (India) or IPOPHL (Philippines).</li>
+          <li>Keep the original files. A fingerprint proves a file is the same as the one recorded only if you can still produce that file.</li>
+        </ul>
+        <h2>A worked example (made up)</h2>
+        <p>Everything in this example is invented. Asha, a block printer, records “Peacock border” on 10 March 2026 with a date of creation of 1 February 2026 and two photos. That evening she sends the seal to her own email. On 15 March she posts it on social media and records that as “Made public: posted online”.</p>
+        <ul>
+          <li><strong>India:</strong> the Register tab marks it red. The design was disclosed before filing, so under Designs Act s.4 it may not be registrable. A post is not covered by the s.21 exhibition window. Copyright in the artwork can still be claimed, as long as no more than fifty articles have been made with it by an industrial process (Copyright Act s.15(2)).</li>
+          <li><strong>Philippines:</strong> the twelve-month window for disclosure by the creator runs from 15 March 2026. The last safe day, counted conservatively, is 14 March 2027.</li>
+          <li>On 1 June she finds a copy on a marketplace. The Letters tab drafts a takedown notice citing entry #1: her stated date of creation, the recording time, the entry's fingerprint, the photos' fingerprints and the seal sent on 10 March. Because the design is not registered, the notice claims copyright only and never says “registered design”.</li>
+          <li>Had she registered it in India on 1 March 2026, the term would run ten years from that date (the application date), to about 29 February 2036 (2036 is a leap year), extendable once by five years. The notice would then claim the registration and not Copyright Act copyright (s.15(1)).</li>
+        </ul>
+        <h2>Corrections</h2>
+        <p>Nothing can be edited or deleted. Correcting a design or an event adds a new entry that names the one it replaces. The original stays in the log, marked as replaced, and letters cite the current version and name the original. Withdrawing an entry works the same way.</p>
+        <h2>Related Open MSME tools</h2>
+        <ul>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/gi-tag-eligibility-filing-navigator/">GI tag eligibility &amp; filing navigator</a>: for a craft tied to a region rather than to one maker.</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/client-side-craft-photo-studio/">Client-side craft photo studio</a>: product photos made in your browser.</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/india-artisan-formalization-navigator/">India artisan formalization navigator</a> and <a href="https://sreenivas-sadhu-prabhakara.github.io/multi-marketplace-listing-exporter/">multi-marketplace listing exporter</a>.</li>
+        </ul>
+        <h2>Your data</h2>
+        <p>The portfolio and your name and contact details are kept in this browser's local storage on this device. Anyone who can use this browser profile can read them. Nothing is sent anywhere, and the page makes no network requests. The downloaded file is named by date only. It holds your design names, descriptions and file fingerprints, so keep it private until you have filed.</p>
+        <div class="note">This kit records and drafts. It does not give legal advice, register a design, or decide who owns one. Check every rule marked “check current rules” before you rely on it.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/sha256.js"></script>
+  <script src="assets/rules.js"></script>
+  <script src="assets/kit.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
